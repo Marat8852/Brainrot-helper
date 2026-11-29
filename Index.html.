@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainrotHelper</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #111020;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+h1 { color: #b98aff; }
+.card {
+  background: #292442;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 15px 0;
+}
+button {
+  background: #8652e8;
+  color: white;
+  border: 0;
+  padding: 15px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 17px;
+  margin-top: 10px;
+}
+.character { font-size: 65px; }
+</style>
+</head>
+<body>
+
+<h1>👾 BrainrotHelper</h1>
+<p>Собирай. Улучшай. Побеждай.</p>
+
+<div class="card">
+<h2>🪙 Монеты: <span id="coins">1000</span></h2>
+</div>
+
+<div class="card">
+<h2>🎁 Кейсы</h2>
+<div class="character">📦</div>
+<button onclick="openCase()">Открыть кейс — 200 🪙</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>🎒 Коллекция</h2>
+<div id="collection">Пока пусто</div>
+</div>
+
+<script>
+let coins = 1000;
+let heroes = [
+  ["🐱","Космо-Кот","Обычный"],
+  ["🍌","Банан-Бум","Редкий"],
+  ["🐉","Неон-Дракон","Эпический"],
+  ["👑","Король Пиксель","Легендарный"],
+  ["👾","Галакто-Босс","Мифический"]
+];
+let collection = [];
+
+function openCase() {
+  if(coins < 200) {
+    document.getElementById("result").textContent =
+      "Недостаточно монет!";
+    return;
+  }
+  coins -= 200;
+  let hero = heroes[Math.floor(Math.random()*heroes.length)];
+  collection.push(hero);
+  document.getElementById("coins").textContent = coins;
+  document.getElementById("result").textContent =
+    "🎉 Получен: " + hero[0] + " " + hero[1] + " — " + hero[2];
+  document.getElementById("collection").innerHTML =
+    collection.map(h => h[0]+" "+h[1]+" — "+h[2]).join("<br>");
+}
+</script>
+
+</body>
+</html>
